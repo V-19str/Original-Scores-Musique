@@ -12,7 +12,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
   {"@type":"WebSite","@id":"https://osm-music.fr/#website","url":"https://osm-music.fr/","name":"OSM – Open Screen Music","description":"Musique originale pour l'image. Cinéma, Télévision, Publicité. Plus de 2560 titres.","inLanguage":"fr-FR","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://osm-music.fr/?q={search_term_string}"},"query-input":"required name=search_term_string"}},
-  {"@type":"MusicGroup","@id":"https://osm-music.fr/#organization","name":"Open Screen Music","url":"https://osm-music.fr/","logo":"https://osm-music.fr/favicon.svg","description":"Bibliothèque de musiques originales pour les professionnels de l'image — cinéma, télévision, publicité, documentaire.","email":"vladimirstreiff@gmail.com","sameAs":["https://www.linkedin.com/company/open-screen-music"]}
+  {"@type":"MusicGroup","@id":"https://osm-music.fr/#organization","name":"Open Screen Music","url":"https://osm-music.fr/","logo":"https://osm-music.fr/favicon.svg","description":"Bibliothèque de musiques originales pour les professionnels de l'image — cinéma, télévision, publicité, documentaire.","email":"vladimirstreiff@gmail.com","sameAs":["https://www.linkedin.com/company/open-screen-music","https://www.instagram.com/openscreenmusic/"]}
 ]}
 </script>
 <meta property="og:type" content="website">
@@ -720,6 +720,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--bg-heade
 @media(max-width:480px){
   .nav-tabs{display:none}
   .header-right .btn-nav.btn-red{display:none}
+  .header-right .btn-nav.btn-ig{display:none}
   .hero-center{padding:16px 14px}
   .hero-osm-name{font-size:34px;letter-spacing:-1px}
   .hero-tagline{font-size:24px;letter-spacing:-0.3px;margin-bottom:24px}
@@ -877,6 +878,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--bg-heade
       </div>
     </div>
     <button class="btn-nav" onclick="toggleQueue()" style="position:relative">🎵 Ma liste <span class="queue-badge" id="queue-badge"></span></button>
+    <a class="btn-nav btn-ig" href="https://www.instagram.com/openscreenmusic/" target="_blank" rel="noopener" title="Suivez OSM Music sur Instagram">📸 Instagram</a>
     <a class="btn-nav btn-red" href="mailto:vladimirstreiff@gmail.com">Contact</a>
   </div>
 </header>
@@ -930,6 +932,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--bg-heade
 
   <div class="ham-divider"></div>
 
+  <a class="ham-item" href="https://www.instagram.com/openscreenmusic/" target="_blank" rel="noopener"><span class="ham-item-icon">📸</span>Instagram @openscreenmusic</a>
   <a class="ham-item" href="mailto:vladimirstreiff@gmail.com" style="font-size:11.5px;color:var(--muted)"><span class="ham-item-icon">✉️</span>Contact</a>
   <a class="ham-item" href="mentions-legales.html" style="font-size:11.5px;color:var(--muted)"><span class="ham-item-icon">⚖️</span>Mentions légales</a>
 </div>
