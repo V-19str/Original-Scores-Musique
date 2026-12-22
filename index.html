@@ -1807,6 +1807,22 @@ function loadCatalogue(){
       const label=[...new Set(allTracks.map(t=>t.playlistLabel))].find(l=>plSlug(l)===plSlug(wanted));
       if(label){openPlaylistDetail(label);return;}
     }
+    // Lien direct vers un titre (/?q=Less), utilisé par instagram.html et les
+    // publications @openscreenmusic : on ouvre le catalogue sur la recherche et
+    // on charge le titre exact dans le lecteur s'il existe.
+    const wantedQ=(params.get('q')||'').trim();
+    if(wantedQ){
+      heroSearchQuery=wantedQ;
+      const hi=document.getElementById('hero-search-input');if(hi)hi.value=wantedQ;
+      const ci=document.getElementById('cat-sb-input');if(ci)ci.value=wantedQ;
+      showView('catalogue');filterTracks();
+      const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
+      const nq=norm(wantedQ);
+      const exact=filteredTracks.findIndex(t=>{const n=norm(t.title);return n===nq||n.startsWith(nq+' ');});
+      if(exact>0){const [t]=filteredTracks.splice(exact,1);filteredTracks.unshift(t);renderTracks();}
+      if(exact>=0)playTrack(0);
+      return;
+    }
     autoPlayReco();
   }).catch(()=>{document.getElementById('track-list').innerHTML='<div class="empty">Erreur de chargement.</div>';});
 }
