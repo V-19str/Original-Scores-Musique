@@ -41,6 +41,7 @@ section .lead{color:var(--muted);font-size:14px;margin-bottom:20px}
 .t-title{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:25px;line-height:1.1}
 .t-cred{font-size:12.5px;color:var(--muted);margin-top:3px}
 .t-cred b{color:var(--ivory);font-weight:500}
+ul.t-cred{list-style:none;margin-top:4px}ul.t-cred li{padding-left:12px;position:relative;margin:2px 0}ul.t-cred li:before{content:"";position:absolute;left:0;top:.62em;width:5px;height:1px;background:var(--gold)}
 .open{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);text-decoration:none;white-space:nowrap}
 .bar{height:2px;background:var(--line);grid-column:2/4;display:none}
 .bar i{display:block;height:100%;width:0;background:var(--gold)}
@@ -66,7 +67,7 @@ footer a{color:var(--gold);text-decoration:none}
   <div class="mono">OSM</div>
   <div class="kicker" style="margin-top:18px">Open Screen Music · @openscreenmusic</div>
   <h1>Les musiques de nos publications</h1>
-  <p>Chaque titre vu sur Instagram, à écouter ici et à retrouver en un clic dans le catalogue. Des musiques originales de compositeurs français, entendues à la télévision et au cinéma.</p>
+  <p>Chaque titre vu sur Instagram, à écouter ici et à retrouver en un clic dans le catalogue, avec les émissions et les numéros qui l'ont utilisé.</p>
   <div class="jump">
     <a class="btn fill" href="#titres">▶ Écouter les titres</a>
     <a class="btn" href="#premiere">Extension Premiere Pro</a>
@@ -77,7 +78,7 @@ footer a{color:var(--gold);text-decoration:none}
 <section id="titres">
   <div class="kicker">Les titres</div>
   <h2>Entendus à l'antenne, prêts pour votre montage</h2>
-  <p class="lead">Appuyez sur ▶ pour écouter. « Ouvrir » vous emmène sur le titre dans le catalogue, avec ses filtres, ses versions et le téléchargement pour les comptes pro.</p>
+  <p class="lead">Les émissions et numéros cités viennent de nos cue sheets et relevés SACEM. Appuyez sur ▶ pour écouter. « Ouvrir » vous emmène sur le titre dans le catalogue, avec ses filtres, ses versions et le téléchargement pour les comptes pro.</p>
   <div id="list"></div>
 </section>
 
@@ -137,25 +138,25 @@ footer a{color:var(--gold);text-decoration:none}
 // Ordre : publications à venir sur Instagram, puis les titres cités dans les affiches d'émissions.
 // q = terme de recherche du catalogue (/?q=…), id = version lue ici.
 const TRACKS=[
- {t:"Zefrottito",q:"Zefrottito",id:"ZEFROTTITO_MVCVM_mi3jqf",c:"<b>Chroniques criminelles</b> · <b>Wedding Planners</b> (TFX)"},
- {t:"Babacar",q:"Babacar",id:"BABACAR_MVCVM_er9ica",c:"<b>La France en bleu</b> (TF1) · <b>Diamant brut</b> (France Ô)"},
- {t:"Sab",q:"Sab",id:"SAB_RVMR_eizesi",c:"Diffusée sur <b>TF1</b>"},
- {t:"Less",q:"Less",id:"LESS_MVCVM_tuoema",c:"<b>Cash Investigation</b> (France 2) · <b>Cette semaine-là</b> (France 3) · <b>La France en bleu</b> (TF1) · <b>Chroniques criminelles</b> (TFX)"},
- {t:"Cakis",q:"Cakis",id:"CAKIS_MVCVM_uz2rof",c:"<b>Cette semaine-là</b> (France 3) · <b>Gendarmes de Bourgogne</b> (RMC Découverte)"},
- {t:"Atmos",q:"Atmos Rvmr",id:"ATMOS_RVMR_j10o7u",c:"<b>Complément d'enquête</b> (France 2) · <b>La France en bleu</b> (TF1) · Arte"},
- {t:"Morning Skank",q:"Morning Skank",id:"MORNING_SKANK_WUV_ahza7y",c:"Au cinéma dans <b>La Daronne</b>"},
- {t:"Fourteen",q:"Fourteen",id:"FOURTEEN_MVCVM_ydkbn3",c:"<b>Gendarmes de Bourgogne</b> (RMC Découverte) · Arte"},
- {t:"Ronron",q:"Ronron",id:"RONRON_RVMR_eak83b",c:"Diffusée sur <b>TF1</b>"},
- {t:"Sweet Poison",q:"Sweet Poison",id:"SWEET_POISON_MVCVM_dwkmph",c:"<b>Chroniques criminelles</b> (TFX)"},
- {t:"Snow Joy",q:"Snow Joy",id:"SNOW_JOY_RVMR_e2d8wl",c:"La musique de Noël d'OSM Music"},
- {t:"Bubble",q:"Bubble",id:"BUBBLE_MVCVM_-_FULL_VERSION_wj8toe",c:"<b>Cash Investigation</b> (France 2)"},
- {t:"Hangover",q:"Hangover",id:"HANGOVER_MVCVM_-_FULL_VERSION_yruida",c:"<b>Envoyé spécial</b> (France 2) · <b>Chroniques criminelles</b> (TFX)"},
- {t:"Warning",q:"Warning",id:"WARNING_MVCVM_-_FULL_VERSION_mqsw0e",c:"<b>Chroniques criminelles</b> (TFX)"},
- {t:"Plants",q:"Plants",id:"PLANTS_MVCVM_-_FULL_VERSION_hhz1mo",c:"<b>Chroniques criminelles</b> (TFX)"}
+ {"t": "Zefrottito", "q": "Zefrottito", "id": "ZEFROTTITO_MVCVM_mi3jqf", "c": ["<b>Chroniques criminelles</b> · TFX", "<b>Wedding Planners</b> · TFX — « Dans le secret des mariages hors du commun »"]},
+ {"t": "Babacar", "q": "Babacar", "id": "BABACAR_MVCVM_er9ica", "c": ["<b>La France en bleu</b> · TF1", "<b>Diamant brut</b> · France Ô"]},
+ {"t": "Sab", "q": "Sab", "id": "SAB_RVMR_eizesi", "c": ["Diffusée sur <b>TF1</b>"]},
+ {"t": "Less", "q": "Less", "id": "LESS_MVCVM_tuoema", "c": ["<b>Cash Investigation</b> · France 2 — « Paradise Papers, au cœur d'un scandale mondial », « Plastique, la grande intox », « Luxe, les dessous chocs »", "<b>Infrarouge</b> · France 2 — « Clandestins, d'autres vies que les vôtres »", "<b>Cette semaine-là</b> · France 3 — « Du 11 au 17 décembre : Yvan Colonna »", "<b>Ribes et libre</b> · France 3", "<b>La France en bleu</b> · TF1", "<b>Les battements du cœur des Restos</b> · TF1", "<b>Chroniques criminelles</b> · TFX", "<b>Nicolas Canteloup, 20 ans de regard sur l'actualité</b> · TMC", "<b>Trump est-il vraiment fini ?</b> · C8"]},
+ {"t": "Cakis", "q": "Cakis", "id": "CAKIS_MVCVM_uz2rof", "c": ["<b>Gendarmes de Bourgogne</b> · RMC Découverte — « Guerre des voisins et fous du volant »", "<b>Cette semaine-là</b> · France 3 — « Du 11 au 17 décembre : Yvan Colonna »", "<b>Les fachos vont-ils vraiment conquérir l'Amérique ?</b> · C8"]},
+ {"t": "Atmos", "q": "Atmos Rvmr", "id": "ATMOS_RVMR_j10o7u", "c": ["<b>Complément d'enquête</b> · France 2 — « ADN pour tous, la foire aux tests »", "<b>Avortement, les croisés contre-attaquent</b> · Arte", "<b>La France en bleu</b> · TF1", "<b>Nicolas Canteloup, 20 ans de regard sur l'actualité</b> · TMC"]},
+ {"t": "Morning Skank", "q": "Morning Skank", "id": "MORNING_SKANK_WUV_ahza7y", "c": ["<b>La Daronne</b> · cinéma (Les Films du Lendemain), puis France 2 et France 3"]},
+ {"t": "Fourteen", "q": "Fourteen", "id": "FOURTEEN_MVCVM_ydkbn3", "c": ["<b>Gendarmes de Bourgogne</b> · RMC Découverte — « Guerre des voisins et fous du volant »", "<b>Avortement, les croisés contre-attaquent</b> · Arte", "<b>Les fachos vont-ils vraiment conquérir l'Amérique ?</b> · C8"]},
+ {"t": "Ronron", "q": "Ronron", "id": "RONRON_RVMR_eak83b", "c": ["Diffusée sur <b>TF1</b>"]},
+ {"t": "Sweet Poison", "q": "Sweet Poison", "id": "SWEET_POISON_MVCVM_dwkmph", "c": ["<b>Chroniques criminelles</b> · TFX", "Documentaire <b>Madeleine Pelletier</b> (réal. Florence Sitoleux)"]},
+ {"t": "Snow Joy", "q": "Snow Joy", "id": "SNOW_JOY_RVMR_e2d8wl", "c": ["La musique de Noël d'OSM Music"]},
+ {"t": "Bubble", "q": "Bubble", "id": "BUBBLE_MVCVM_-_FULL_VERSION_wj8toe", "c": ["<b>Cash Investigation</b> · France 2 — « Plastique, la grande intox »", "<b>Les fachos vont-ils vraiment conquérir l'Amérique ?</b> · C8"]},
+ {"t": "Hangover", "q": "Hangover", "id": "HANGOVER_MVCVM_-_FULL_VERSION_yruida", "c": ["<b>Envoyé spécial</b> · France 2 — « Laurent Wauquiez, parcours d'un ambitieux »", "<b>Chroniques criminelles</b> · TFX", "<b>Les fachos vont-ils vraiment conquérir l'Amérique ?</b> · C8"]},
+ {"t": "Warning", "q": "Warning", "id": "WARNING_MVCVM_-_FULL_VERSION_mqsw0e", "c": ["<b>Chroniques criminelles</b> · TFX", "<b>Trump est-il vraiment fini ?</b> · C8", "<b>Les fachos vont-ils vraiment conquérir l'Amérique ?</b> · C8"]},
+ {"t": "Plants", "q": "Plants", "id": "PLANTS_MVCVM_-_FULL_VERSION_hhz1mo", "c": ["<b>Chroniques criminelles</b> · TFX", "<b>Les fachos vont-ils vraiment conquérir l'Amérique ?</b> · C8"]}
 ];
 const list=document.getElementById('list'),au=document.getElementById('au');
 let urls={},cur=-1;
-list.innerHTML=TRACKS.map((x,i)=>`<div class="track" id="tr${i}"><button class="play" aria-label="Écouter ${x.t}" onclick="tog(${i})">▶</button><div><div class="t-title">« ${x.t} »</div><div class="t-cred">${x.c}</div></div><a class="open" href="./?q=${encodeURIComponent(x.q)}">Ouvrir →</a><div class="bar"><i id="pb${i}"></i></div></div>`).join('');
+list.innerHTML=TRACKS.map((x,i)=>`<div class="track" id="tr${i}"><button class="play" aria-label="Écouter ${x.t}" onclick="tog(${i})">▶</button><div><div class="t-title">« ${x.t} »</div><ul class="t-cred">${x.c.map(l=>`<li>${l}</li>`).join('')}</ul></div><a class="open" href="./?q=${encodeURIComponent(x.q)}">Ouvrir →</a><div class="bar"><i id="pb${i}"></i></div></div>`).join('');
 fetch('./catalogue.json').then(r=>r.json()).then(d=>{(d.tracks||[]).forEach(t=>{urls[t.id]=t.url;});}).catch(()=>{});
 function tog(i){
   const row=document.getElementById('tr'+i);
