@@ -22,5 +22,5 @@ Pour vos prochains projets, voici 3 morceaux qui pourraient résonner avec votre
 Si l'un vous parle, je vous envoie volontiers la fiche technique et les conditions de licence.
 
 Belle continuation,
-Vladimir — OSM
+Vadim Ka — OSM
 osm-music.fr
