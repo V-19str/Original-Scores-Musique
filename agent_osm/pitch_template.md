@@ -12,6 +12,5 @@ Si l'un vous convient, répondez à cet e-mail et je vous envoie le fichier HD.
 
 Bonne journée,
 
-Vladimir Streiff
-Compositeur & directeur artistique
+Vadim Ka
 Open Screen Music · osm-music.fr
